@@ -47,7 +47,7 @@ public class Ejercicio2 {
         System.out.println("Indentidad diferente: "+ basica.equals(null));
         System.out.println("Comparacion con null: "+basica.equals(null));
         System.out.println("Comparacion con otro tipo: "+basica.equals("texto"));
-        System.out.println("Mismo hash: "+(basica.hashCode() == copia.hashCode()));/
+        System.out.println("Mismo hash: "+(basica.hashCode() == copia.hashCode()));
 
 
     }
