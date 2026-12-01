@@ -1,5 +1,10 @@
 package juego.mision02;
 
+/**
+ * Clase relacionada con la mochila
+ * @author edugutdev
+ * @version 1.0.0
+ */
 public final class Mochila {
     private Mochila() {
     }
