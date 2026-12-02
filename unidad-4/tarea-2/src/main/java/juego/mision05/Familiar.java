@@ -1,52 +1,44 @@
 package juego.mision05;
 
 /**
- * Representa un familiar que acompaña al aventurero y se identifica por su nombre.
+ * Clase relacionada con el familiar del aventurero
  * @author edugutdev
  * @version 1.0.0
  */
 public class Familiar {
-
+    /** Nombre del familiar, identifica al objeto */
     private final String nombre;
+    /** Especie a la que pertenece el familiar */
     private String especie;
 
     /**
-     * Crea un familiar validando que ambos textos sean obligatorios.
-     * @param nombre nombre del familiar, no nulo ni en blanco
-     * @param especie especie del familiar, no nula ni en blanco
-     * @throws IllegalArgumentException si el nombre o la especie son nulos, vacíos o están en blanco
+     * Constructor de la clase
+     * @param nombre String nombre del familiar
+     * @param especie String especie del familiar
+     * @throws IllegalArgumentException si el nombre o la especie son nulos o estan en blanco
      */
     public Familiar(String nombre, String especie) {
         if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("El nombre es obligatorio");
+            throw new IllegalArgumentException();
         }
         if (especie == null || especie.isBlank()) {
-            throw new IllegalArgumentException("La especie es obligatoria");
+            throw new IllegalArgumentException();
         }
         this.nombre = nombre;
         this.especie = especie;
     }
 
-
-    public String getNombre() {
-        return nombre;
-    }
-
-
-    public String getEspecie() {
-        return especie;
-    }
-
-
     public void mostrarFicha() {
         System.out.println(this);
     }
 
+ 
     @Override
     public String toString() {
         return nombre + " | especie: " + especie;
     }
 
+ 
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -58,6 +50,7 @@ public class Familiar {
         Familiar otro = (Familiar) obj;
         return Objects.equals(nombre, otro.nombre);
     }
+
 
     @Override
     public int hashCode() {
