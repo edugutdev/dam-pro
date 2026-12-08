@@ -1,29 +1,49 @@
 package ies.puerto.es.mision5;
 
 
+/**
+ * @author edugutdev
+ * @version 1.0.0
+ */
 public final class CronometroCarrera {
     private final String id;
     private int vueltas;
     private int mejorTiempo;
 
     public CronometroCarrera() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        this("CronometroCarrera-" + UUID.randomUUID());
     }
 
     public CronometroCarrera(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, 0, 0);
     }
 
     public CronometroCarrera(String id, int vueltas, int mejorTiempo) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("El id no puede ser nulo");
+        }
+        if (vueltas < 0) {
+            throw new IllegalArgumentException("Las vueltas no pueden ser negativas");
+        }
+        if (vueltas == 0 && mejorTiempo != 0) {
+            throw new IllegalArgumentException("Sin vueltas el mejor tiempo debe ser 0");
+        }
+        if (vueltas > 0 && mejorTiempo <= 0) {
+            throw new IllegalArgumentException("Con vueltas el mejor tiempo debe ser positivo");
+        }
+        this.id = id.trim();
+        this.vueltas = vueltas;
+        this.mejorTiempo = mejorTiempo;
     }
 
     public void registrarVuelta(int segundos) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (segundos <= 0) {
+            throw new IllegalArgumentException("Los segundos deben ser positivos");
+        }
+        if (vueltas == 0 || segundos < mejorTiempo) {
+            mejorTiempo = segundos;
+        }
+        vueltas++;
     }
 
     public int getVueltas() {
@@ -36,19 +56,20 @@ public final class CronometroCarrera {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || getClass() != otro.getClass()) {
+            return false;
+        }
+        CronometroCarrera that = (CronometroCarrera) otro;
+        return Objects.equals(id, that.id);
     }
 
     @Override
     public int hashCode() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return Objects.hash(id);
     }
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return "id=" + id + " | vueltas=" + vueltas + " | mejorTiempo=" + mejorTiempo;
     }
 }
