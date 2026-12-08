@@ -1,5 +1,9 @@
 package ies.puerto.es.mision2;
 
+/** 
+ * @author edugutdev 
+ * @version 1.0.0 
+*/
 public final class Main {
     private Main() {
 
