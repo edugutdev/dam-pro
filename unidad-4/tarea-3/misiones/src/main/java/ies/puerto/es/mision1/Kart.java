@@ -11,73 +11,64 @@ public final class Kart {
     private final int velocidadMaxima;
 
     /**
-     *Constructor por defecto
+     * Constructor por defecto
      */
     public Kart() {
-        id = "";
-        nombre = "Kart basico";
-        velocidadMaxima = 80;
-        this.velocidad = 0;
+        this("KART-" + UUID.randomUUID(), "Kart básico", 0, 80);
     }
 
     /**
      * Constructor con el identificador del kart
-     * @param sId String identificador unico del kart
+     * @param sId String Identificador unico del kart
      */
     public Kart(String sId) {
-        if (sId == null | sId.isBlank()){
-            throw new IllegalArgumentException("El ID no puede ser nulo ni vacio.");
-        }
-        this.id = sId;
-        nombre = "Kart basico";
-        velocidadMaxima = 80;
-        this.velocidad = 0;
+        this(sId,"Kart básico",0, 80);
     }
 
     /**
-     * Constructor con todas las propiedades
-     * @param id String identificador del kart
-     * @param nombre String nombre del kart
-     * @param velocidadMaxima Int velocidad maxima del kart
+     * Constructor con todas las propiedades de kart
+     * @param id String Identificador del kart
+     * @param nombre String con el nombre del kart
+     * @param velocidadMaxima int velocidad maxima del kart
      */
     public Kart(String id, String nombre, int velocidadMaxima) {
-
-        this.id = id;
-        this.nombre = nombre;
-        this.velocidadMaxima = velocidadMaxima;
-        this.velocidad = 0;
-
+        this(id,nombre,0,velocidadMaxima);
     }
 
     /**
-     * Constructor que crea el kart con tddas las propieddes
-     * @param sId String identificador del kart
-     * @param sNombre String nombre del kart
+     * Constructor que crea el kar con todas sus propiedades
+     * @param sId String Identificador del kart
+     * @param sNombre String con el nombre del kart
      * @param iVelocidad int velocidad del kart
-     * @param iVelocidadMaxima int velocidad maxxima del kart
+     * @param iVelocidadMaxima int velocidad maxima del kart
      */
     public Kart(String sId, String sNombre, int iVelocidad, int iVelocidadMaxima) {
         if (sId == null || sId.isBlank()) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("El id no puede ser nulo");
         }
-        this.id = sId.trim().toUpperCase();
+        this.id = sId.trim();
         if (sNombre == null || sNombre.isBlank()) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("El nombre no puede ser nulo");
         }
-        this.nombre = sNombre;
-        if (iVelocidadMaxima < 0) {
-            throw new IllegalArgumentException();
+        this.nombre = sNombre.trim();
+        if (iVelocidadMaxima <= 0) {
+            throw new IllegalArgumentException("La velocidad no puede ser negativa");
         }
         this.velocidadMaxima = iVelocidadMaxima;
         if (iVelocidad < 0 || iVelocidad > this.velocidadMaxima) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("La velocidad no puede ser negativa o mayor a la maxima");
         }
         this.velocidad = iVelocidad;
     }
 
     public void acelerar(int incremento) {
-// TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (incremento <= 0) {
+            throw new IllegalArgumentException("El incremento debe ser positivo");
+        }
+        velocidad += incremento;
+        if (velocidad > velocidadMaxima) {
+            velocidad = velocidadMaxima;
+        }
     }
 
     public int getVelocidad() {
@@ -85,20 +76,21 @@ public final class Kart {
     }
 
     @Override
-    public boolean equals(Object otro) {
-// TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        Kart that = (Kart) object;
+        return Objects.equals(id, that.id);
     }
 
     @Override
     public int hashCode() {
-// TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return Objects.hashCode(id);
     }
 
     @Override
     public String toString() {
-// TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id + " | nombre: " + nombre + " | velocidadMaxima=" + velocidadMaxima + " | velocidad=" + velocidad;
     }
 }
