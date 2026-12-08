@@ -1,52 +1,65 @@
 package ies.puerto.es.mision2;
 
-
+/**
+ * @author edugutdev
+ * @version 1.0.0
+ */
 public final class Avatar {
     private final String id;
     private final String nombre;
     private int x;
     private int y;
 
-    public Avatar() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+ public Avatar() {
+        this ("A-" + UUID.randomUUID().toString(), "Avatar", 0, 0);
     }
 
     public Avatar(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this (id, "Avatar", 0, 0);
     }
 
     public Avatar(String id, String nombre, int x, int y) {
         // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("El id no puede ser nulo");
+        }
+        this.id = id.trim();
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede ser nulo");
+        }
+        this.nombre = nombre.trim();
+        this.x = x;
+        this.y = y;
     }
 
     public void mover(int desplazamientoX, int desplazamientoY) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        y += desplazamientoY;
+        x += desplazamientoX;
     }
 
     public boolean comparteCasillaCon(Avatar otro) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (otro == null) {
+            throw new IllegalArgumentException();
+        }
+        return x == otro.x && y == otro.y;
     }
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || getClass() != otro.getClass()) {
+            return false;
+        }
+        Avatar that = (Avatar) otro;
+        return Objects.equals(id, that.id);
     }
 
     @Override
     public int hashCode() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return Objects.hashCode(id);
     }
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return id + " | nombre: " + nombre + " | y=" + y + " | x=" + x;
     }
 }
