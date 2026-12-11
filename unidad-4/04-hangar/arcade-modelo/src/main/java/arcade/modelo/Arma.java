@@ -4,6 +4,9 @@ import java.util.Objects;
 
 /**
  * Arma que puede llevar una nave. Esta clase ya está terminada: úsala como modelo.
+ *
+ * @author edugutdev
+ * @version 1.0.0
  */
 public class Arma {
     private final String nombre;
@@ -12,10 +15,10 @@ public class Arma {
     /**
      * Crea un arma.
      *
-     * @param nombre  nombre del arma, por ejemplo "LASER"
+     * @param nombre nombre del arma, por ejemplo "LASER"
      * @param impacto daño que hace cada disparo; debe ser positivo
      * @throws IllegalArgumentException si el impacto no es positivo
-     * @throws NullPointerException     si el nombre es null
+     * @throws NullPointerException si el nombre es null
      */
     public Arma(String nombre, int impacto) {
         if (impacto <= 0) {
